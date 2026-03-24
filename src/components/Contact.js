@@ -2,18 +2,15 @@
 import { useState } from "react";
 
 export default function Contact() {
-    const [status, setStatus] = useState(""); // To show success/error messages
-
+    const [status, setStatus] = useState("");
     const handleSubmit = async (e) => {
         e.preventDefault();
         const formData = new FormData(e.target);
         const data = Object.fromEntries(formData);
 
-        // Logic for handling the data goes here
         console.log("Static Form Data:", data);
         setStatus("Sending...");
 
-        // Simulate a delay
         setTimeout(() => {
             setStatus("Message sent successfully!");
             e.target.reset();
@@ -30,7 +27,6 @@ export default function Contact() {
                     onSubmit={handleSubmit}
                     className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left"
                 >
-                    {/* Name Field */}
                     <div className="flex flex-col">
                         <label className="mb-2 text-sm font-semibold text-gray-300">Full Name</label>
                         <input
@@ -42,7 +38,6 @@ export default function Contact() {
                         />
                     </div>
 
-                    {/* Email Field */}
                     <div className="flex flex-col">
                         <label className="mb-2 text-sm font-semibold text-gray-300">Email Address</label>
                         <input
@@ -54,7 +49,6 @@ export default function Contact() {
                         />
                     </div>
 
-                    {/* Message Field (Full Width) */}
                     <div className="flex flex-col md:col-span-2">
                         <label className="mb-2 text-sm font-semibold text-gray-300">Your Message</label>
                         <textarea
@@ -66,11 +60,10 @@ export default function Contact() {
                         ></textarea>
                     </div>
 
-                    {/* Submit Button */}
                     <div className="md:col-span-2">
                         <button
                             type="submit"
-                            className="w-full md:w-max bg-[#00D4FF] hover:bg-[#00b8e6] text-black font-bold px-10 py-3 rounded-lg transition-colors duration-300"
+                            className="w-full md:w-max bg-[#00D4FF] hover:bg-[#00b8e6] text-black font-bold px-10 py-3 rounded-lg transition-colors duration-300 cursor-pointer"
                         >
                             Send Message
                         </button>
